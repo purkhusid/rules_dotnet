@@ -13,6 +13,7 @@ load(
     "get_toolchain",
     "is_debug",
     "targets_windows",
+    "uses_persistent_compiler_worker",
 )
 load("//dotnet/private/rules/common:attrs.bzl", "FSHARP_BINARY_COMMON_ATTRS")
 load("//dotnet/private/rules/common:binary.bzl", "BINARY_OUTPUT_GROUPS_DOC", "build_binary")
@@ -28,6 +29,7 @@ def _compile_action(ctx, tfm, toolchain):
         ctx.actions,
         get_compiler_wrapper(ctx),
         compiler_worker = get_fsharp_compiler_worker(ctx),
+        persistent_worker = uses_persistent_compiler_worker(ctx),
         label = ctx.label,
         debug = is_debug(ctx),
         embed_sources = ctx.attr.embed_sources,
